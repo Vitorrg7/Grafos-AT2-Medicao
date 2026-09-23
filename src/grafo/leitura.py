@@ -1,33 +1,34 @@
-from pathlib import Path
-
-
-def ler_pares(caminho: Path) -> tuple[list[tuple[str, str]], dict[str, int]]:
-    """Lê o arquivo e devolve os pares de rótulos e um relatório da leitura."""
-    pares: list[tuple[str, str]] = []
+def ler_pares(caminho):
+    pares = []
     relatorio = {"linhas": 0, "ignoradas": 0, "lacos": 0}
-    for numero, linha in enumerate(caminho.read_text().splitlines(), start=1):
-        relatorio["linhas"] += 1
-        linha = linha.strip()
-        if not linha or linha.startswith("#"):
-            relatorio["ignoradas"] += 1
-            continue
-        campos = linha.split()
-        if len(campos) < 2:
-            raise ValueError(f"linha {numero} não tem dois vértices: {linha!r}")
-        u, v = campos[0], campos[1]
-        if u == v:
-            relatorio["lacos"] += 1
-            continue
-        pares.append((u, v))
+    with open(caminho, 'r',encoding='utf-8') as arquivo:
+        for numero, linha in enumerate(arquivo, start=1):
+            relatorio["linhas"] += 1
+            linha = linha.strip()
+
+            if not linha or linha.startswith("#"):
+                relatorio["ignoradas"] += 1
+                continue
+            
+            campos = linha.split()
+            u, v = campos[0], campos[1]
+
+            if u == v:
+                relatorio["lacos"] += 1
+                continue
+
+            pares.append((u,v))
+
     return pares, relatorio
 
-
-def indexar(pares: list[tuple[str, str]]) -> dict[str, int]:
-    """Traduz cada rótulo distinto em um índice de 0 a n-1, na ordem de
-    primeira aparição."""
-    indice: dict[str, int] = {}
+def indexar(pares):
+    indice = {}
     for u, v in pares:
-        for rotulo in (u, v):
-            if rotulo not in indice:
-                indice[rotulo] = len(indice)
+
+        if u not in indice:
+            indice[u] = len(indice)
+            
+        if v not in indice:
+            indice[v] = len(indice)
+
     return indice

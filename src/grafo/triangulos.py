@@ -1,8 +1,4 @@
-from grafo.base import Grafo
-
-
-def contar_triangulos(g: Grafo) -> int:
-    """Conta triângulos visitando cada trio de vértices uma única vez."""
+def contar_triangulos(g):
     total = 0
     for u in g.vertices():
         for v in g.vizinhos(u):
