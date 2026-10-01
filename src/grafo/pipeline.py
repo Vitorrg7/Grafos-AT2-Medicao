@@ -1,12 +1,12 @@
-from .leitura import ler_pares, indexar
-from .construcao import construir
-from .lista import GrafoLista
-from .matriz import GrafoMatriz
-from .triangulos import contar_triangulos
+from leitura import ler_pares, indexar
+from construcao import construir
+from lista import GrafoLista
+from matriz import GrafoMatriz
+from triangulos import contar_triangulos
 
 # Extração e Indexação 
 
-caminho_arquivo = "dados/exemplos.edges"
+caminho_arquivo = "../dados/exemplos.edges"
 pares, relatorios = ler_pares(caminho_arquivo)
 indice = indexar(pares)
 

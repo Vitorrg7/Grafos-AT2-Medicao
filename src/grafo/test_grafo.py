@@ -1,5 +1,5 @@
-from grafo.lista import GrafoLista
-from grafo.matriz import GrafoMatriz
+from lista import GrafoLista
+from matriz import GrafoMatriz
 
 
 arestas = [

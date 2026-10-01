@@ -1,5 +1,5 @@
 
-from .base import Grafo
+from base import Grafo
 
 
 class GrafoMatriz(Grafo):
