@@ -1,6 +1,6 @@
 import random
-from lista import GrafoLista
-from matriz import GrafoMatriz
+from grafo.lista import GrafoLista
+from grafo.matriz import GrafoMatriz
 
 def gerar_grafo_aleatorio(n, densidade, classe_grafo, semente=42):
     """

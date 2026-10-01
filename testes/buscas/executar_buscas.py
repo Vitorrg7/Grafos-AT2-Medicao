@@ -1,6 +1,6 @@
-from lista import GrafoLista
-from matriz import GrafoMatriz
-from buscas import (
+from grafo.lista import GrafoLista
+from grafo.matriz import GrafoMatriz
+from grafo.buscas import (
     bfs, caminho_bfs, dfs, componentes,
     encontrar_ciclo, biparticao,
 )

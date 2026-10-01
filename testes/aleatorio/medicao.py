@@ -1,8 +1,8 @@
 import time
 import random
-from lista import GrafoLista
-from matriz import GrafoMatriz
-from triangulos import contar_triangulos
+from grafo.lista import GrafoLista
+from grafo.matriz import GrafoMatriz
+from grafo.triangulos import contar_triangulos
 
 def gerar_grafo_aleatorio(n, densidade, classe_grafo, semente=42):
     random.seed(semente)

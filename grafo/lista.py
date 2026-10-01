@@ -1,12 +1,12 @@
 
-from base import Grafo
+from grafo.base import Grafo
 
 
-class GrafoMatriz(Grafo):
+class GrafoLista(Grafo):
     def __init__(self, n):
         self._n = n
         self._m = 0
-        self._a = [[0] * n for _ in range(n)]
+        self._adj = [set() for _ in range(n)]
 
     def ordem(self):
         return self._n
@@ -15,16 +15,18 @@ class GrafoMatriz(Grafo):
         return self._m
 
     def vizinhos(self, v):
-        return (u for u in range(self._n) if self._a[v][u] == 1)
+        return iter(self._adj[v])
+
+    def grau(self, v):
+        return len(self._adj[v])
 
     def tem_aresta(self, u, v):
-        return self._a[u][v] == 1
+        return v in self._adj[u]
 
     def inserir_aresta(self, u, v):
         if u == v:
             raise ValueError("laço não é permitido em grafo simples")
-        if self._a[u][v] == 1:
-            return
-        self._a[u][v] = 1
-        self._a[v][u] = 1
-        self._m += 1
+        if v not in self._adj[u]:
+            self._adj[u].add(v)
+            self._adj[v].add(u)
+            self._m += 1
